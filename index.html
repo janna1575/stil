@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мастер делового письма: Квест с енотиком Петром</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; color: #1e293b; }
+        h1, h2, h3, .font-kids { font-family: 'Comfortaa', cursive; }
+        .step-card { display: none; animation: slideUp 0.4s ease-out; }
+        .step-card.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .char-bounce { animation: bounce 3s infinite ease-in-out; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .match-btn.selected { border-color: #3b82f6; background-color: #eff6ff; ring: 2px; ring-color: #3b82f6; }
+        .match-btn.correct { background-color: #dcfce7; border-color: #22c55e; color: #166534; pointer-events: none; }
+        .reorder-item:hover { border-color: #3b82f6; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <div class="max-w-5xl mx-auto px-4 mt-6">
+        <!-- Progress Header -->
+        <div class="bg-white rounded-3xl shadow-lg p-5 mb-6 border border-slate-200 sticky top-4 z-50">
+            <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold shadow-md">
+                        <span id="step-num">1</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-800 leading-tight">Мастер стиля</h1>
+                        <p id="step-title" class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">История и начало</p>
+                    </div>
+                </div>
+                <div class="flex-1 max-w-xs hidden sm:block">
+                    <div class="w-full bg-slate-100 rounded-full h-1.5">
+                        <div id="progress-bar" class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: 10%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200 min-h-[550px] flex flex-col">
+            
+            <!-- Step 1: Вступление -->
+            <section id="step1" class="step-card active p-8 md:p-12 space-y-6">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/3 flex justify-center">
+                        <div class="char-bounce w-40 h-40 bg-slate-100 rounded-full flex items-center justify-center relative">
+                            <svg viewBox="0 0 200 200" class="w-32 h-32">
+                                <circle cx="100" cy="100" r="80" fill="#94a3b8" />
+                                <circle cx="70" cy="90" r="10" fill="#1e293b" />
+                                <circle cx="130" cy="90" r="10" fill="#1e293b" />
+                                <path d="M80 130 Q100 150 120 130" fill="none" stroke="#1e293b" stroke-width="5" />
+                            </svg>
+                            <div class="absolute -top-2 -right-2 bg-blue-600 text-white text-[10px] px-3 py-1 rounded-full font-bold">Пётр</div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-2/3 space-y-4">
+                        <p class="text-lg leading-relaxed text-slate-700">
+                            Как-то раз енотик <strong>Пётр</strong> решил, что станет диктором. Он пригласил друзей — волчонка <strong>Макса</strong> и белочку <strong>Беллу</strong> — послушать, как он читает рассказ Чехова «Ванька».
+                        </p>
+                        <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-400 italic text-sm text-slate-600">
+                            «...Подумав немного, Ванька написал адрес: <strong>“На деревню дедушке”</strong>. Потом прибавил: <strong>“Константину Макарычу”</strong>... и сунул драгоценное письмо в щель почтового ящика...»
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center space-y-6 pt-4">
+                    <h3 class="text-xl font-bold">Белла заплакала, а Макс не понял почему. Кто из них прав?</h3>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="checkIntro(false)" class="px-6 py-3 bg-white border-2 border-slate-200 rounded-xl hover:border-indigo-500 transition font-bold text-slate-700">Макс: Дедушка скоро ответит!</button>
+                        <button onclick="checkIntro(true)" class="px-6 py-3 bg-white border-2 border-slate-200 rounded-xl hover:border-indigo-500 transition font-bold text-slate-700">Белла: Дедушка не получит письмо.</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Разбор ситуации -->
+            <section id="step2" class="step-card p-8 md:p-12 space-y-8">
+                <div class="flex items-center gap-6">
+                    <div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center shrink-0">
+                         <span class="text-4xl">🐿️</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h2 class="text-2xl font-bold">Белла права!</h2>
+                        <p class="text-slate-600">Письмо не дойдёт, потому что адрес написан не по правилам официально-делового стиля. Без точных данных (город, улица, индекс) почта не знает, куда везти письмо.</p>
+                    </div>
+                </div>
+                <div class="bg-indigo-600 p-8 rounded-3xl text-white shadow-xl">
+                    <h3 class="text-xl font-bold mb-4">Правильное письмо Ваньки:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="space-y-2 font-mono bg-white/10 p-4 rounded-xl border border-white/20">
+                            <p><strong>От кого:</strong> Жукова Ивана</p>
+                            <p><strong>Откуда:</strong> ул. Мясницкая, 10, Москва</p>
+                            <p><strong>Индекс:</strong> 101000</p>
+                        </div>
+                        <div class="space-y-2 font-mono bg-white/10 p-4 rounded-xl border border-white/20">
+                            <p><strong>Кому:</strong> Жукову Константину Макаровичу</p>
+                            <p><strong>Куда:</strong> д. Анино, Калужская обл.</p>
+                            <p><strong>Индекс:</strong> 249000</p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="nextStep(3)" class="w-full py-4 bg-indigo-600 text-white font-bold rounded-2xl shadow-lg">Изучить правила стиля</button>
+            </section>
+
+            <!-- Step 3: Теория (Таблица) -->
+            <section id="step3" class="step-card p-8 md:p-12 space-y-6">
+                <h2 class="text-2xl font-bold text-center">Особенности и правила стиля</h2>
+                <p class="text-sm text-center text-slate-500 max-w-2xl mx-auto">Цель этого стиля — получение точной информации для результата. Тексты могут казаться «сухими», но они самые эффективные.</p>
+                
+                <div class="overflow-x-auto border rounded-2xl">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b">
+                            <tr>
+                                <th class="p-4 font-bold">Правило</th>
+                                <th class="p-4 font-bold">Зачем?</th>
+                                <th class="p-4 font-bold">Пример</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            <tr>
+                                <td class="p-4 font-semibold">Прямое значение</td>
+                                <td class="p-4 text-xs">Без двусмысленности</td>
+                                <td class="p-4 text-xs text-green-600">«Пропала кошка», а не «любимая зайка»</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Нейтральная лексика</td>
+                                <td class="p-4 text-xs">Без лишних эмоций</td>
+                                <td class="p-4 text-xs text-green-600">«Пропала кошка», а не «наша кошечка»</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Речевые клише</td>
+                                <td class="p-4 text-xs">Ускоряют чтение</td>
+                                <td class="p-4 text-xs text-green-600">«Вознаграждение гарантируется»</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Отглагольные сущ.</td>
+                                <td class="p-4 text-xs">Сжатость текста</td>
+                                <td class="p-4 text-xs text-green-600">«Выдача вознаграждения...»</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold">Точность данных</td>
+                                <td class="p-4 text-xs">Для результата</td>
+                                <td class="p-4 text-xs text-green-600">Точный адрес и ФИО</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button onclick="nextStep(4)" class="w-full py-4 bg-slate-800 text-white font-bold rounded-2xl">К заданиям на структуру</button>
+            </section>
+
+            <!-- Step 4: Задание на соответствие (Структура) -->
+            <section id="step4" class="step-card p-8 md:p-12 space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-2xl font-bold">Задание 1: Пазл структуры</h2>
+                    <p class="text-slate-500">Соедини название части письма с её содержанием.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="match-grid">
+                    <div class="space-y-3">
+                        <button onclick="handleMatch(this, 'L1')" class="match-btn w-full p-4 text-left border-2 rounded-xl text-xs font-bold transition bg-white shadow-sm" id="L1">Обращение</button>
+                        <button onclick="handleMatch(this, 'L2')" class="match-btn w-full p-4 text-left border-2 rounded-xl text-xs font-bold transition bg-white shadow-sm" id="L2">Цель обращения</button>
+                        <button onclick="handleMatch(this, 'L3')" class="match-btn w-full p-4 text-left border-2 rounded-xl text-xs font-bold transition bg-white shadow-sm" id="L3">Просьба</button>
+                        <button onclick="handleMatch(this, 'L4')" class="match-btn w-full p-4 text-left border-2 rounded-xl text-xs font-bold transition bg-white shadow-sm" id="L4">Подпись</button>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="handleMatch(this, 'R2')" class="match-btn w-full p-4 text-left border-2 rounded-xl text-xs transition bg-white shadow-sm italic" id="R2">«Информируем Вас о проведении олимпиады по праву.»</button>
+                        <button onclick="handleMatch(this, 'R4')" class="match-btn w-full p-4 text-left border-2 rounded-xl text-xs transition bg-white shadow-sm italic" id="R4">«С уважением, администрация школы №5.»</button>
+                        <button onclick="handleMatch(this, 'R1')" class="match-btn w-full p-4 text-left border-2 rounded-xl text-xs transition bg-white shadow-sm italic" id="R1">«Уважаемый Пётр Николаевич!»</button>
+                        <button onclick="handleMatch(this, 'R3')" class="match-btn w-full p-4 text-left border-2 rounded-xl text-xs transition bg-white shadow-sm italic" id="R3">«Просим Вас направить список участников до 20 мая.»</button>
+                    </div>
+                </div>
+
+                <button id="match-next" onclick="nextStep(5)" class="w-full py-4 bg-indigo-600 text-white font-bold rounded-2xl opacity-50 cursor-not-allowed" disabled>Верно соедини все пары</button>
+            </section>
+
+            <!-- Step 5: Восстановление порядка (Письмо) -->
+            <section id="step5" class="step-card p-8 md:p-12 space-y-8 text-center">
+                <h2 class="text-2xl font-bold">Задание 2: Собери деловое письмо</h2>
+                <p class="text-slate-500">Нажимай на части текста в правильном порядке.</p>
+                
+                <div id="reorder-1" class="space-y-2 max-w-xl mx-auto text-left">
+                    <div onclick="reorder(this, 1)" data-order="5" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">С уважением, староста 7 «А» класса.</div>
+                    <div onclick="reorder(this, 1)" data-order="1" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">Уважаемая Елена Викторовна!</div>
+                    <div onclick="reorder(this, 1)" data-order="4" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">Просим Вас подтвердить возможность нашего участия.</div>
+                    <div onclick="reorder(this, 1)" data-order="2" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">Сообщаем Вам, что наш класс планирует посетить музей.</div>
+                    <div onclick="reorder(this, 1)" data-order="3" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">Экскурсия запланирована на четверг, 12:00.</div>
+                </div>
+
+                <button id="reorder-btn-1" onclick="nextStep(6)" class="w-full py-4 bg-indigo-600 text-white font-bold rounded-2xl mt-4 opacity-50 pointer-events-none">Продолжить</button>
+            </section>
+
+            <!-- Step 6: Восстановление порядка (Поздравление) -->
+            <section id="step6" class="step-card p-8 md:p-12 space-y-8 text-center">
+                <h2 class="text-2xl font-bold">Задание 3: Официальное поздравление</h2>
+                <p class="text-slate-500">Помоги Максу собрать поздравление для завуча.</p>
+                
+                <div id="reorder-2" class="space-y-2 max-w-xl mx-auto text-left">
+                    <div onclick="reorder(this, 2)" data-order="3" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">Благодарим Вас за Ваш труд и профессионализм.</div>
+                    <div onclick="reorder(this, 2)" data-order="5" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">С глубоким уважением, ученики 7-х классов.</div>
+                    <div onclick="reorder(this, 2)" data-order="1" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">Уважаемая Ольга Борисовна!</div>
+                    <div onclick="reorder(this, 2)" data-order="4" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">Желаем Вам крепкого здоровья и успехов в работе.</div>
+                    <div onclick="reorder(this, 2)" data-order="2" class="reorder-item p-3 border-2 rounded-xl cursor-pointer text-sm transition">Поздравляем Вас с юбилеем школы!</div>
+                </div>
+
+                <button id="reorder-btn-2" onclick="nextStep(7)" class="w-full py-4 bg-indigo-600 text-white font-bold rounded-2xl mt-4 opacity-50 pointer-events-none">Дальше</button>
+            </section>
+
+            <!-- Step 7: Трансформация фраз -->
+            <section id="step7" class="step-card p-8 md:p-12 space-y-8">
+                <h2 class="text-2xl font-bold">Задание 4: Трансформация</h2>
+                <p class="text-slate-500">Замени разговорные фразы на деловые клише.</p>
+
+                <div class="space-y-6">
+                    <div class="space-y-3">
+                        <label class="font-bold text-sm">«Я тоже хочу петь на концерте» ➔</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="pickOption(this, true)" class="p-4 text-left border rounded-xl hover:bg-slate-50 text-sm">Прошу включить меня в число участников концерта.</button>
+                            <button onclick="pickOption(this, false)" class="p-4 text-left border rounded-xl hover:bg-slate-50 text-sm">Я очень хочу выступить, возьмите меня!</button>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="font-bold text-sm">«Дайте мне справку, что я болел» ➔</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="pickOption(this, false)" class="p-4 text-left border rounded-xl hover:bg-slate-50 text-sm">Мне нужна бумага о том, что я не ходил в школу.</button>
+                            <button onclick="pickOption(this, true)" class="p-4 text-left border rounded-xl hover:bg-slate-50 text-sm">Прошу выдать справку о состоянии здоровья за период болезни.</button>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="nextStep(8)" class="w-full py-4 bg-slate-800 text-white font-bold rounded-2xl">К заполнению бланка</button>
+            </section>
+
+            <!-- Step 8: Шаблон заявления -->
+            <section id="step8" class="step-card p-8 md:p-12 space-y-8">
+                <h2 class="text-2xl font-bold text-center">Задание 5: Заполни заявление</h2>
+                
+                <div class="max-w-xl mx-auto p-8 border-2 shadow-inner bg-slate-50 rounded-sm space-y-4">
+                    <div class="text-right text-xs">
+                        Директору ГБОУ СОШ №10<br>
+                        Петрову А.В.
+                    </div>
+                    <h4 class="text-center font-bold tracking-widest py-4">ЗАЯВЛЕНИЕ</h4>
+                    <div class="text-sm leading-8">
+                        Уважаемый Александр Викторович!<br>
+                        Настоящим <input type="text" placeholder="(сообщаю/довожу)" class="border-b border-blue-400 focus:outline-none w-32 px-1 bg-transparent"> Вам о том, что я <br>
+                        не смогу присутствовать на уроках 15 сентября по причине <input type="text" placeholder="(болезни/отъезда)" class="border-b border-blue-400 focus:outline-none w-48 px-1 bg-transparent">.<br>
+                        Прошу <input type="text" placeholder="(разрешить/позволить)" class="border-b border-blue-400 focus:outline-none w-32 px-1 bg-transparent"> мне пропуск занятий.
+                    </div>
+                </div>
+                <button onclick="nextStep(9)" class="w-full py-4 bg-indigo-600 text-white font-bold rounded-2xl">Финальное испытание</button>
+            </section>
+
+            <!-- Step 9: Финальное письмо (Перевод Ваньки) -->
+            <section id="step9" class="step-card p-8 md:p-12 space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-bold">Письмо дедушке 2.0</h2>
+                    <p class="text-slate-500">Перепиши письмо Ваньки, используя официально-деловой стиль.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="p-6 bg-red-50 border-l-4 border-red-400 rounded-r-2xl space-y-2">
+                        <h4 class="font-bold text-red-800">Разговорный оригинал:</h4>
+                        <p class="text-sm italic">«Деда, забери меня отсюда! Тут хозяева злые, кормят плохо, работать заставляют много. Твой внук Ванька.»</p>
+                    </div>
+                    <div class="space-y-4 text-left">
+                        <h4 class="font-bold text-green-800">Официальная версия:</h4>
+                        <textarea class="w-full h-40 p-4 border-2 rounded-2xl focus:border-indigo-500 focus:outline-none bg-slate-50 text-sm" placeholder="Уважаемый... Довожу до Вашего сведения..."></textarea>
+                    </div>
+                </div>
+
+                <button onclick="finish()" class="w-full py-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-2xl shadow-xl transition transform hover:scale-105">Завершить тренажёр</button>
+            </section>
+
+            <!-- Финал -->
+            <section id="final" class="step-card p-12 text-center space-y-8">
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto text-green-600">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <h2 class="text-4xl font-extrabold">Урок окончен!</h2>
+                <p class="text-slate-500 max-w-lg mx-auto">Ты освоил основы стиля и помог Ваньке Жукову составить грамотное письмо. Теперь твои документы точно будут приняты!</p>
+                <button onclick="location.reload()" class="px-8 py-3 bg-indigo-600 text-white rounded-xl font-bold">Пройти заново</button>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[100]">
+        <div class="bg-white p-8 rounded-3xl max-w-sm w-full text-center space-y-6 shadow-2xl">
+            <div id="modal-icon" class="text-5xl"></div>
+            <h3 id="modal-title" class="text-2xl font-bold"></h3>
+            <p id="modal-text" class="text-slate-600"></p>
+            <button onclick="closeModal()" class="w-full py-4 bg-indigo-600 text-white font-bold rounded-2xl">Ок, дальше!</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 10;
+        let matched = 0;
+
+        function nextStep(step) {
+            document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            currentStep = step;
+            updateUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateUI() {
+            document.getElementById('step-num').innerText = currentStep;
+            const progress = (currentStep / 10) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            
+            const titles = ["История", "Разбор", "Теория", "Структура", "Порядок Письма", "Порядок Поздравления", "Трансформация", "Шаблон", "Финал", "Результат"];
+            document.getElementById('step-title').innerText = titles[currentStep-1];
+        }
+
+        function checkIntro(correct) {
+            const m = document.getElementById('modal');
+            const mt = document.getElementById('modal-title');
+            const mtxt = document.getElementById('modal-text');
+            const mi = document.getElementById('modal-icon');
+
+            if (correct) {
+                mi.innerText = '✨';
+                mt.innerText = 'Белла права!';
+                mtxt.innerText = 'Без точного адреса письмо никогда не найдет дедушку. Давай узнаем правила, чтобы так не ошибаться.';
+            } else {
+                mi.innerText = '🐺';
+                mt.innerText = 'Макс ошибся...';
+                mtxt.innerText = 'Одного имени "Константин Макарыч" мало для почты. Белла не зря плачет — письмо потеряется.';
+            }
+            m.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            if (currentStep === 1) nextStep(2);
+        }
+
+        // Matching
+        let sLeft = null, sRight = null;
+        function handleMatch(el, id) {
+            if (el.classList.contains('correct')) return;
+            const side = id[0];
+            if (side === 'L') { if (sLeft) sLeft.classList.remove('selected'); sLeft = el; }
+            else { if (sRight) sRight.classList.remove('selected'); sRight = el; }
+            el.classList.add('selected');
+
+            if (sLeft && sRight) {
+                if (sLeft.id[1] === sRight.id[1]) {
+                    sLeft.classList.add('correct'); sRight.classList.add('correct');
+                    matched++;
+                    if (matched === 4) {
+                        const b = document.getElementById('match-next');
+                        b.disabled = false; b.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                } else {
+                    const l = sLeft, r = sRight;
+                    l.classList.add('border-red-400'); r.classList.add('border-red-400');
+                    setTimeout(() => { l.classList.remove('border-red-400', 'selected'); r.classList.remove('border-red-400', 'selected'); }, 500);
+                }
+                sLeft = null; sRight = null;
+            }
+        }
+
+        // Reordering
+        function reorder(el, id) {
+            const container = document.getElementById('reorder-' + id);
+            container.appendChild(el);
+            checkOrder(id);
+        }
+
+        function checkOrder(id) {
+            const items = document.querySelectorAll(`#reorder-${id} .reorder-item`);
+            let ok = true;
+            items.forEach((it, idx) => { if (parseInt(it.dataset.order) !== idx + 1) ok = false; });
+            if (ok) {
+                items.forEach(it => it.classList.add('border-green-500', 'bg-green-50'));
+                const btn = document.getElementById('reorder-btn-' + id);
+                btn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function pickOption(el, correct) {
+            const p = el.parentElement;
+            Array.from(p.children).forEach(c => c.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50'));
+            el.classList.add(correct ? 'border-green-500' : 'border-red-500');
+            el.classList.add(correct ? 'bg-green-50' : 'bg-red-50');
+        }
+
+        function finish() { nextStep(10); }
+    </script>
+</body>
+</html>
